@@ -1,0 +1,48 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api-bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    command: node dist/app.js
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./profiles:/app/profiles
+      - ./temp:/app/temp
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    command: node dist/workers/image.worker.js
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./profiles:/app/profiles
+      - ./temp:/app/temp
+    restart: unless-stopped
+
+volumes:
+  redis-data:

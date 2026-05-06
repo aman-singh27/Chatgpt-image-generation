@@ -1,0 +1,50 @@
+{
+  "name": "ai-image-orchestrator",
+  "version": "0.1.0",
+  "description": "Production-grade modular AI image orchestration system for browser and API image providers.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "dev:worker": "tsx watch src/workers/image.worker.ts",
+    "dev:bot": "tsx watch src/bot/telegramBot.ts",
+    "dev:api": "tsx watch src/api/server.ts",
+    "start": "node dist/app.js",
+    "start:worker": "node dist/workers/image.worker.js",
+    "start:bot": "node dist/bot/telegramBot.js",
+    "start:api": "node dist/api/server.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test:prompt": "tsx scripts/enqueuePrompt.ts",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "bullmq": "^5.34.6",
+    "cloudinary": "^2.8.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "ioredis": "^5.7.0",
+    "node-telegram-bot-api": "^0.67.0",
+    "pino": "^9.9.5",
+    "pino-http": "^10.5.0",
+    "playwright": "^1.56.1",
+    "uuid": "^11.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.18.10",
+    "@types/node-telegram-bot-api": "^0.64.10",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.37.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
